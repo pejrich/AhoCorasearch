@@ -157,7 +157,7 @@ The `AhoCorasearch.word_search/3`(or using `word_search: true`) function is a bi
 The searching is optimized to work on unicode characters. Even though the return results are in byte offsets, the following will work totally fine. 
 
 ```
-patterns = String.split("👨‍👩‍👧‍👦🏯👩🏻‍🎤🇨🇴☮👨🏼‍💻", "", trim: true) |> Enum.with_index()
+iex> patterns = String.split("👨‍👩‍👧‍👦🏯👩🏻‍🎤🇨🇴☮👨🏼‍💻", "", trim: true) |> Enum.with_index()
 iex> {:ok, tree} = AhoCorasearch.build_tree(patterns, match_kind: :standard)
 {:ok, "#AhoCorasearch.Tree<0.884206865.3714580481.61356>"}
 iex> AhoCorasearch.search(tree, "some 👨‍👩‍👧‍👦 more 🏯 text 👩🏻‍🎤 in 🇨🇴 between ☮ here 👨🏼‍💻.")
@@ -176,15 +176,15 @@ You'll notice the offsets are much larger now, 25 bytes for the first emoji. So 
 > #### Do this {: .tip}
 >
 > ```
-> string = "some 👨‍👩‍👧‍👦 more 🏯 text 👩🏻‍🎤 in 🇨🇴 between ☮ here 👨🏼‍💻."
-> results = [
->   {5, 30, [0]},
->   {36, 40, [1]},
->   {46, 61, [2]},
->   {65, 73, [3]},
->   {82, 85, [4]},
->   {91, 106, [5]}
-> ]
+> iex> string = "some 👨‍👩‍👧‍👦 more 🏯 text 👩🏻‍🎤 in 🇨🇴 between ☮ here 👨🏼‍💻."
+> iex> results = [
+> iex>   {5, 30, [0]},
+> iex>   {36, 40, [1]},
+> iex>   {46, 61, [2]},
+> iex>   {65, 73, [3]},
+> iex>   {82, 85, [4]},
+> iex>   {91, 106, [5]}
+> iex> ]
 > iex> Enum.map(results, fn {start, stop, _id} ->
 > iex>   :binary.part(string, start, stop - start)
 > iex> end)
