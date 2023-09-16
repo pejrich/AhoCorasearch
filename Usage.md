@@ -85,11 +85,12 @@ There are different matching types you can use to vary the results. These are al
 So, `["pine", "cone", "econ"]` against `"pinecone"` would match `"pine"` and `"cone"`, or all 3 when using `overlap: true`.
 
 ```elixir
-iex(127)> {:ok, tree} = AhoCorasearch.build_tree(Enum.with_index(["pine", "cones", "pinecones"]))
+> patterns = Enum.with_index(["pine", "cones", "pinecones"])
+> {:ok, tree} = AhoCorasearch.build_tree(patterns)
 {:ok, "#AhoCorasearch.Tree<0.884206865.3714318337.202303>"}
-iex(128)> AhoCorasearch.search(tree, "pinecones")
+> AhoCorasearch.search(tree, "pinecones")
 [{0, 4, [0]}, {4, 9, [1]}]
-iex(129)> AhoCorasearch.search(tree, "pinecones", overlap: true)
+> AhoCorasearch.search(tree, "pinecones", overlap: true)
 [{0, 4, [0]}, {0, 9, [2]}, {4, 9, [1]}]
 ```
 
@@ -99,11 +100,14 @@ iex(129)> AhoCorasearch.search(tree, "pinecones", overlap: true)
 
 
 ```
-iex(137)> {:ok, tree} = AhoCorasearch.build_tree(Enum.with_index(["pin", "pine", "inecones", "con", "cone", "cones"]), match_kind: :leftmost_longest)
+> patterns = Enum.with_index(["pin", "pine", "inecones", "con", "cone", "cones"])
+> {:ok, tree} = AhoCorasearch.build_tree(patterns, match_kind: :leftmost_longest)
 {:ok, "#AhoCorasearch.Tree<0.884206865.3714318337.204014>"}
-iex(128)> AhoCorasearch.search(tree, "pinecones")
+> results = AhoCorasearch.search(tree, "pinecones")
 [{0, 4, [1]}, {4, 9, [4]}]
-iex(140)> |> Enum.map(fn {start, stop, _id} -> :binary.part("pinecones", start, stop - start) end)
+> Enum.map(results, fn {start, stop, _id} -> 
+>   :binary.part("pinecones", start, stop - start)
+> end)
 ["pine", "cones"]
 ```
 
