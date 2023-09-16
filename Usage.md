@@ -100,14 +100,14 @@ So, `["pine", "cone", "econ"]` against `"pinecone"` would match `"pine"` and `"c
 
 
 ```
-> patterns = Enum.with_index(["pin", "pine", "inecones", "con", "cone", "cones"])
-> {:ok, tree} = AhoCorasearch.build_tree(patterns, match_kind: :leftmost_longest)
+iex> patterns = Enum.with_index(["pin", "pine", "inecones", "con", "cone", "cones"])
+iex> {:ok, tree} = AhoCorasearch.build_tree(patterns, match_kind: :leftmost_longest)
 {:ok, "#AhoCorasearch.Tree<0.884206865.3714318337.204014>"}
-> results = AhoCorasearch.search(tree, "pinecones")
+iex> results = AhoCorasearch.search(tree, "pinecones")
 [{0, 4, [1]}, {4, 9, [4]}]
-> Enum.map(results, fn {start, stop, _id} -> 
->   :binary.part("pinecones", start, stop - start)
-> end)
+iex> Enum.map(results, fn {start, stop, _id} -> 
+iex>   :binary.part("pinecones", start, stop - start)
+iex> end)
 ["pine", "cones"]
 ```
 
