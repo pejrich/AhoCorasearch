@@ -121,9 +121,10 @@ So `pine` matched because it was leftmost. `inecones` didn't because although it
 `leftmost_first` will match similar to `leftmost_longest`, except instead of length, it prioritizes the order which the pattern appeared in the input patterns when building the tree. So if you wanted to search for `cone`, `con`, and `cones`.
 
 ```
-iex(144)> {:ok, tree} = AhoCorasearch.build_tree(Enum.with_index(["cone", "con", "cones"]), match_kind: :leftmost_first)
+iex> patterns = Enum.with_index(["cone", "con", "cones"])
+iex> {:ok, tree} = AhoCorasearch.build_tree(patterns, match_kind: :leftmost_first)
 {:ok, "#AhoCorasearch.Tree<0.884206865.3714318337.208411>"}
-iex(145)> AhoCorasearch.search(tree, "pinecones")
+iex> AhoCorasearch.search(tree, "pinecones")
 [{4, 8, [0]}]
 ```
 
@@ -135,9 +136,9 @@ Here we see `"cone"` as our match, because it was the the "first registered" of 
 You may have noticed all the matches so far will match any subsection of the string, regardless of word boundary. This is the default setting and the way that Aho-Corasick works. If what you want is word boundary matching words, so you want to match "pine" if it appears as "pine", or "pine." or "pine,", but not "pinecone", then there is another search function you can use. It works exactly the same as the one above(except it's a bit slower), but it will filter out matches that aren't at word boundaries.
 
 ```
-iex(146)> {:ok, tree} = AhoCorasearch.build_tree(Enum.with_index(["pine"]), match_kind: :standard)
+iex> {:ok, tree} = AhoCorasearch.build_tree(Enum.with_index(["pine"]), match_kind: :standard)
 {:ok, "#AhoCorasearch.Tree<0.884206865.3714318337.209240>"}
-iex(147)> AhoCorasearch.word_search(tree, "pine, pine pine. pinecone conepine pine.", overlap: true)
+iex> AhoCorasearch.word_search(tree, "pine, pine pine. pinecone conepine pine.", overlap: true)
 [{0, 4, [0]}, {6, 10, [0]}, {11, 15, [0]}, {35, 39, [0]}]
 ```
 Now we just see matches that happen at word boundaries. 
@@ -157,9 +158,9 @@ The searching is optimized to work on unicode characters. Even though the return
 
 ```
 patterns = String.split("👨‍👩‍👧‍👦🏯👩🏻‍🎤🇨🇴☮👨🏼‍💻", "", trim: true) |> Enum.with_index()
-iex(156)> {:ok, tree} = AhoCorasearch.build_tree(patterns, match_kind: :standard)
+iex> {:ok, tree} = AhoCorasearch.build_tree(patterns, match_kind: :standard)
 {:ok, "#AhoCorasearch.Tree<0.884206865.3714580481.61356>"}
-iex(157)> AhoCorasearch.search(tree, "some 👨‍👩‍👧‍👦 more 🏯 text 👩🏻‍🎤 in 🇨🇴 between ☮ here 👨🏼‍💻.")
+iex> AhoCorasearch.search(tree, "some 👨‍👩‍👧‍👦 more 🏯 text 👩🏻‍🎤 in 🇨🇴 between ☮ here 👨🏼‍💻.")
 [
   {5, 30, [0]},
   {36, 40, [1]},
@@ -184,9 +185,9 @@ You'll notice the offsets are much larger now, 25 bytes for the first emoji. So 
 >   {82, 85, [4]},
 >   {91, 106, [5]}
 > ]
-> iex(161)> Enum.map(results, fn {start, stop, _id} ->
-> ...(161)>   :binary.part(string, start, stop - start)
-> ...(161)> end)
+> iex> Enum.map(results, fn {start, stop, _id} ->
+> iex>   :binary.part(string, start, stop - start)
+> iex> end)
 > ["👨‍👩‍👧‍👦", "🏯", "👩🏻‍🎤", "🇨🇴", "☮",
 >  "👨🏼‍💻"]
 > ```
@@ -197,9 +198,9 @@ Elixir's `String.slice/3` is character based, and will give you totally fine res
 > #### Don't do this {: .warning}
 >
 > ```
-> iex(164)> Enum.map(results, fn {start, stop, _id} ->
-> ...(164)>   String.slice(string, start, stop - start)
-> ...(164)> end)
+> iex> Enum.map(results, fn {start, stop, _id} ->
+> iex>   String.slice(string, start, stop - start)
+> iex> end)
 > ["👨‍👩‍👧‍👦 more 🏯 text 👩🏻‍🎤 in 🇨🇴 betw",
 >  "here", "", "", "", ""]
 > ```
