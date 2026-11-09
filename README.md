@@ -10,7 +10,7 @@ by adding `aho_corasearch` to your list of dependencies in `mix.exs`:
 ```elixir
 def deps do
   [
-    {:aho_corasearch, "~> 0.1.0"}
+    {:aho_corasearch, "~> 0.4.0"}
   ]
 end
 ```

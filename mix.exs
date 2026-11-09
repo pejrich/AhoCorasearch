@@ -6,7 +6,7 @@ defmodule AhoCorasearch.MixProject do
       app: :aho_corasearch,
       description:
         "Elixir lib for Aho-Corasick string searching. Uses a Rust-based NIF for greatly improved performance.",
-      version: "0.3.0",
+      version: "0.4.0",
       elixir: "~> 1.15",
       name: "AhoCorasearch",
       source_url: "https://github.com/pejrich/AhoCorasearch",
@@ -51,7 +51,7 @@ defmodule AhoCorasearch.MixProject do
     [
       {:ex_doc, ">= 0.0.0", only: :dev, runtime: false},
       {:makeup_html, ">= 0.0.0", only: :dev, runtime: false},
-      {:rustler, "~> 0.29"},
+      {:rustler, "~> 0.38.0"},
       {:benchee, "~> 1.0", only: [:test, :dev]},
       {:aho_corasick, git: "https://github.com/wudeng/aho-corasick", only: [:test]}
     ]
